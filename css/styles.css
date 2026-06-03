@@ -1,0 +1,708 @@
+/* =============================================
+   CSS VARIABLES & THEME
+   ============================================= */
+:root {
+    /* Light theme (default) */
+    --bg-primary: #f0f4ff;
+    --bg-secondary: #ffffff;
+    --bg-card: #ffffff;
+    --text-primary: #1a1a2e;
+    --text-secondary: #4a4a6a;
+    --text-muted: #8888aa;
+    --accent: #6c63ff;
+    --accent-hover: #5a52e0;
+    --accent-light: #ede9ff;
+    --danger: #e05050;
+    --danger-hover: #c03030;
+    --success: #28a745;
+    --border: #e0e4f0;
+    --shadow: 0 4px 20px rgba(108, 99, 255, 0.1);
+    --shadow-hover: 0 6px 24px rgba(108, 99, 255, 0.18);
+    --radius: 14px;
+    --radius-sm: 8px;
+    --transition: 0.3s ease;
+    --timer-bg: #f8f6ff;
+    --input-bg: #f7f8fc;
+    --warning-bg: #fff3cd;
+    --warning-text: #856404;
+}
+
+[data-theme="dark"] {
+    --bg-primary: #0f0f1a;
+    --bg-secondary: #1a1a2e;
+    --bg-card: #1e1e32;
+    --text-primary: #e8e8f5;
+    --text-secondary: #b0b0cc;
+    --text-muted: #6666aa;
+    --accent: #8b83ff;
+    --accent-hover: #7a72ee;
+    --accent-light: #2a2860;
+    --danger: #ff6b6b;
+    --danger-hover: #ee5050;
+    --success: #4caf73;
+    --border: #2e2e4a;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    --shadow-hover: 0 6px 24px rgba(0, 0, 0, 0.5);
+    --timer-bg: #16162a;
+    --input-bg: #252540;
+    --warning-bg: #3a3000;
+    --warning-text: #ffc107;
+}
+
+/* =============================================
+   RESET & BASE
+   ============================================= */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: all var(--transition);
+}
+
+input {
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    border: none;
+}
+
+/* =============================================
+   LAYOUT
+   ============================================= */
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+.header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 32px;
+}
+
+.theme-toggle,
+.settings-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow);
+    transition: all var(--transition);
+}
+
+.theme-toggle:hover,
+.settings-btn:hover {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    transform: scale(1.05);
+}
+
+/* =============================================
+   GREETING SECTION
+   ============================================= */
+.greeting-section {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.greeting-text {
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+}
+
+.name-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    min-height: 28px;
+}
+
+.name-display {
+    font-size: 1.1rem;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.edit-name-btn {
+    background: none;
+    font-size: 0.9rem;
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+.edit-name-btn:hover {
+    opacity: 1;
+    color: var(--accent);
+    background: var(--accent-light);
+}
+
+.time-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.current-time {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    font-weight: 300;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+}
+
+.current-date {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+/* =============================================
+   CARDS
+   ============================================= */
+.card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    border: 1.5px solid var(--border);
+    transition: box-shadow var(--transition), background-color var(--transition), border-color var(--transition);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.section-header .section-title {
+    margin-bottom: 0;
+}
+
+/* =============================================
+   FOCUS TIMER
+   ============================================= */
+.timer-section {
+    text-align: center;
+}
+
+.timer-display-container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.timer-display {
+    font-size: clamp(3rem, 12vw, 5rem);
+    font-weight: 200;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    background: var(--timer-bg);
+    padding: 16px 32px;
+    border-radius: var(--radius);
+    border: 2px solid var(--border);
+    letter-spacing: 4px;
+    transition: all var(--transition);
+}
+
+.timer-display.running {
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 0 24px rgba(108, 99, 255, 0.2);
+}
+
+.timer-display.finished {
+    border-color: var(--success);
+    color: var(--success);
+    animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.edit-timer-btn {
+    background: none;
+    font-size: 1rem;
+    padding: 6px;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    opacity: 0.6;
+}
+
+.edit-timer-btn:hover {
+    opacity: 1;
+    color: var(--accent);
+    background: var(--accent-light);
+}
+
+.timer-controls {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* =============================================
+   BUTTONS
+   ============================================= */
+.btn {
+    padding: 10px 24px;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    transition: all var(--transition);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 3px 12px rgba(108, 99, 255, 0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+    box-shadow: 0 4px 16px rgba(108, 99, 255, 0.4);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+    border: 1.5px solid var(--border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: var(--accent-light);
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.btn-add {
+    background: var(--accent);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 3px 12px rgba(108, 99, 255, 0.3);
+}
+
+.btn-add:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* =============================================
+   TO-DO LIST
+   ============================================= */
+.todo-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.todo-input {
+    flex: 1;
+    height: 44px;
+    padding: 0 14px;
+    background: var(--input-bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    transition: border-color var(--transition), background var(--transition);
+}
+
+.todo-input::placeholder {
+    color: var(--text-muted);
+}
+
+.todo-input:focus {
+    border-color: var(--accent);
+    background: var(--bg-card);
+}
+
+.todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--bg-primary);
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    transition: all var(--transition);
+    animation: slideIn 0.2s ease;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.todo-item:hover {
+    border-color: var(--accent);
+    background: var(--accent-light);
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+.todo-checkbox {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.todo-text {
+    flex: 1;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    word-break: break-word;
+    transition: color var(--transition);
+}
+
+.todo-edit-input {
+    flex: 1;
+    height: 28px;
+    padding: 0 8px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--accent);
+    border-radius: 4px;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.todo-actions {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.btn-icon {
+    background: none;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+.btn-icon:hover {
+    opacity: 1;
+    background: var(--bg-card);
+}
+
+.btn-icon.delete:hover {
+    color: var(--danger);
+    background: rgba(224, 80, 80, 0.1);
+}
+
+.btn-icon.edit:hover {
+    color: var(--accent);
+    background: var(--accent-light);
+}
+
+.btn-icon.save:hover {
+    color: var(--success);
+    background: rgba(40, 167, 69, 0.1);
+}
+
+.sort-btn {
+    background: none;
+    font-size: 1rem;
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+.sort-btn:hover, .sort-btn.active {
+    opacity: 1;
+    color: var(--accent);
+    background: var(--accent-light);
+}
+
+.todo-empty {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    padding: 16px 0;
+}
+
+.warning-message {
+    font-size: 0.85rem;
+    color: var(--warning-text);
+    background: var(--warning-bg);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    margin-top: 8px;
+    animation: slideIn 0.2s ease;
+}
+
+/* =============================================
+   QUICK LINKS
+   ============================================= */
+.links-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.link-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-light);
+    border: 1.5px solid var(--accent);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: all var(--transition);
+    animation: slideIn 0.2s ease;
+}
+
+.link-item:hover {
+    background: var(--accent);
+    box-shadow: 0 3px 12px rgba(108, 99, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+.link-btn {
+    background: none;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    display: inline-block;
+}
+
+.link-item:hover .link-btn {
+    color: white;
+}
+
+.link-delete {
+    background: none;
+    padding: 8px 8px 8px 0;
+    font-size: 0.8rem;
+    color: var(--accent);
+    opacity: 0.6;
+    display: flex;
+    align-items: center;
+}
+
+.link-item:hover .link-delete {
+    color: white;
+    opacity: 0.8;
+}
+
+.link-delete:hover {
+    opacity: 1 !important;
+}
+
+.links-empty {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    padding: 8px 0;
+}
+
+/* =============================================
+   MODAL
+   ============================================= */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.modal-content {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 28px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.2s ease;
+    border: 1.5px solid var(--border);
+}
+
+@keyframes slideUp {
+    from { transform: translateY(16px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+}
+
+.modal-content h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+}
+
+.modal-input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    background: var(--input-bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    transition: border-color var(--transition);
+}
+
+.modal-input::placeholder {
+    color: var(--text-muted);
+}
+
+.modal-input:focus {
+    border-color: var(--accent);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.modal-actions .btn {
+    flex: 1;
+    height: 44px;
+}
+
+/* =============================================
+   UTILITY
+   ============================================= */
+.hidden {
+    display: none !important;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 480px) {
+    .container {
+        padding: 16px 12px 40px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .timer-display {
+        padding: 12px 24px;
+        letter-spacing: 2px;
+    }
+
+    .timer-controls {
+        gap: 8px;
+    }
+
+    .btn {
+        padding: 10px 16px;
+    }
+
+    .current-time {
+        letter-spacing: 1px;
+    }
+}
+
+@media (max-width: 360px) {
+    .timer-controls .btn {
+        padding: 9px 12px;
+        font-size: 0.85rem;
+    }
+}
